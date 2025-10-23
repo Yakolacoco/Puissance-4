@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puissance 4</title>
+  <link rel="stylesheet" href="/static/style3.css">
+  <link href="https://fonts.googleapis.com/css2?family=Iceland&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <h1 class="text5">Puissance 4</h1>
+
+  <div class="container">
+
+    <!-- Zone de jeu -->
+    <div class="game-area">
+
+      {{if eq .Winner 0}}
+      <div class="controls">
+        {{range seq 7}}
+        <form method="POST" action="/page">
+          <input type="hidden" name="col" value="{{.}}">
+          <button type="submit">&#8595;</button>
+        </form>
+        {{end}}
+      </div>
+      {{end}}
+
+      <table class="grid">
+        {{range $i, $row := .Grid}}
+        <tr>
+          {{range $j, $cell := $row}}
+          <td>
+            {{if eq $cell 1}}<div class="token red"></div>{{end}}
+            {{if eq $cell 2}}<div class="token yellow"></div>{{end}}
+          </td>
+          {{end}}
+        </tr>
+        {{end}}
+      </table>
+    </div>
+
+    <!-- Barre latérale -->
+    <div class="sidebar">
+
+      <!-- Tableau des scores -->
+      <table class="scoreboard">
+        <thead>
+          <tr><th>Joueur</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>{{.Player1}}</td><td>{{.Score1}}</td></tr>
+          <tr><td>{{.Player2}}</td><td>{{.Score2}}</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Tour du joueur ou message de victoire -->
+      <div class="turn-info">
+        {{if eq .Winner 0}}
+        <p>Tour de :
+          <strong style="color:{{if eq .CurrentPlayer 1}}red{{else}}#f1c40f{{end}};">
+            {{if eq .CurrentPlayer 1}}{{.Player1}}{{else}}{{.Player2}}{{end}}
+          </strong>
+        </p>
+        {{else}}
+        <p>
+          <strong style="color:{{if eq .Winner 1}}red{{else}}#f1c40f{{end}};">
+            {{if eq .Winner 1}}{{.Player1}}{{else}}{{.Player2}}{{end}}
+          </strong> a gagné 🎉 !
+        </p>
+        {{end}}
+      </div>
+
+      <!-- Bouton Recommencer -->
+      <form method="POST" action="/reset">
+        <button class="btn" type="submit">Recommencer</button>
+      </form>
+
+    </div>
+
+  </div>
+      <span class="solar--sun-bold"></span>
+      <a href="/" class="home">home</a>
+        <a href="/page2" class="propos">A propos</a>
+        <a href="/page3" class="jeu">Jeu</a>
+
+        <audio id="background-music" autoplay loop>
+  <source src="/static/music/music1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById('background-music');
+
+  // Si le navigateur bloque le son, on attend une interaction
+  document.addEventListener('click', () => {
+    audio.play();
+  });
+</script>
+
+
+
+
+</body>
+</html>
+

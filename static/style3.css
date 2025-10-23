@@ -1,0 +1,225 @@
+/*  === Corps de la page avec GIF === */
+body {
+    background-image: url('/static/image/e749b089e31028a11517768bfec7dd6b.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    font-family: 'Iceland', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* === Conteneur principal === */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 20px;
+}
+
+/* === Zone de jeu === */
+.game-area {
+    flex: 2;
+    text-align: center;
+}
+
+/* === Tableau du Puissance 4 === */
+.grid {
+    margin: 20px auto;
+    margin-top: 100px;
+    margin-left: 320px;
+    border-collapse: collapse;
+}
+
+.grid td {
+    width: 80px;
+    height: 80px;
+    border: 4px solid #3498db;
+    background-color: rgba(41, 128, 185, 0.8);
+    border-radius: 10px;
+    position: relative;
+}
+
+/* === Jetons === */
+.token {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: auto;
+    margin-top: 5px;
+}
+
+.red {
+  background-image: url('image/FullMoon2010-removebg-preview.png'); /* Remplace avec ton image */
+  background-size: cover; /* Ajuste l'image à la taille du bloc */
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.yellow {
+  background-image: url('image/sun_title-removebg-preview.png'); /* Remplace avec ton image */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+/* === Boutons de contrôle === */
+.controls {
+    position: relative; /* ou absolute si tu veux un placement fixe */
+    left: 100px;         /* déplace le bloc vers la droite */
+    top: 78px;
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+    gap: 30px;
+    margin-bottom: 15px;
+}
+
+.controls button {
+    background: #2ecc71;
+    border: none;
+    color: white;
+    font-size: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 10px 20px;
+    transition: background 0.2s ease;
+}
+
+.controls button:hover {
+    background: #27ae60;
+}
+
+/* === Barre latérale === */
+.sidebar {
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 300px;
+    border: 2px solid black;
+
+    /* Centrage vertical dans la page */
+    position: relative;
+    top: 180px; /* ✅ Décale vers le bas */
+}
+
+
+/* === Tableau des scores horizontal et fin === */
+.scoreboard {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.95em;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.scoreboard th,
+.scoreboard td {
+    border: none;
+    padding: 6px 10px;
+    text-align: center;
+    color: white; /* Texte en blanc */
+}
+
+.scoreboard th {
+    background-color: rgba(255, 255, 255, 0.1);
+    font-weight: bold;
+    color: white; /* Texte en blanc */
+}
+
+/* === Info du tour === */
+.turn-info {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* === Bouton recommencer === */
+.btn {
+
+    background-color: #e74c3c;
+    border: 1px solid black;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #c0392b;
+    transform: scale(1.03);
+}
+
+.text5 {
+  position: fixed;
+  top: -5%;
+  left: 34%;
+  font-size: 70px;
+}
+
+ /* Icône du soleil figma */
+  .solar--sun-bold {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M18 12a6 6 0 1 1-12 0a6 6 0 0 1 12 0'/%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M12 1.25a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0V2a.75.75 0 0 1 .75-.75M4.399 4.399a.75.75 0 0 1 1.06 0l.393.392a.75.75 0 0 1-1.06 1.061l-.393-.393a.75.75 0 0 1 0-1.06m15.202 0a.75.75 0 0 1 0 1.06l-.393.393a.75.75 0 0 1-1.06-1.06l.393-.393a.75.75 0 0 1 1.06 0M1.25 12a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5H2a.75.75 0 0 1-.75-.75m19 0a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5h-1a.75.75 0 0 1-.75-.75m-2.102 6.148a.75.75 0 0 1 1.06 0l.393.393a.75.75 0 1 1-1.06 1.06l-.393-.393a.75.75 0 0 1 0-1.06m-12.296 0a.75.75 0 0 1 0 1.06l-.393.393a.75.75 0 1 1-1.06-1.06l.392-.393a.75.75 0 0 1 1.061 0M12 20.25a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1a.75.75 0 0 1 .75-.75' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-color: currentColor;
+    -webkit-mask-image: var(--svg);
+    mask-image: var(--svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    position: fixed;
+    top: 5.5%;
+    left: 92%;
+  }
+
+  .jeu {
+    font-family: 'Iceland', sans-serif;
+    position: fixed;
+    top: 5%;
+    left: 94%;
+    font-size: 30px;  
+    background-color: #00000000;
+    color: #ffffff;
+    border: none;
+    text-decoration: none; /* pour retirer la ligne du lien */
+  }
+
+  .propos {
+    font-family: 'Iceland', sans-serif;
+    position: fixed;
+    top: 5%;
+    left: 84%;
+    font-size: 30px;  
+    background-color: #00000000;
+    color: #ffffff;
+    border: none;
+    text-decoration: none; /* pour retirer la ligne du lien */
+  }   
+
+  .home {
+    font-family: 'Iceland', sans-serif;
+    position: fixed;
+    top: 5%;
+    left: 79%;
+    font-size: 30px;  
+    background-color: #00000000;
+    color: #ffffff;
+    border: none; 
+    text-decoration: none; /* pour retirer la ligne du lien */
+  }
